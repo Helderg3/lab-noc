@@ -1,0 +1,305 @@
+﻿# LAB-NOC — Laboratório Prático de Suporte, Infraestrutura e NOC
+
+Projeto prático desenvolvido para aplicar conhecimentos de **Linux, Redes de Computadores, serviços de infraestrutura e troubleshooting**, com foco em competências utilizadas em posições iniciais de **Suporte Técnico, Infraestrutura e NOC N1**.
+
+> Este projeto representa experiência prática de laboratório e não experiência profissional em ambiente de produção.
+
+---
+
+## Objetivo
+
+Construir e operar um ambiente virtual que permita:
+
+- administrar servidores Linux;
+- configurar serviços básicos de infraestrutura;
+- trabalhar com TCP/IP, DHCP, DNS, NAT e firewall;
+- simular conectividade de um provedor de Internet;
+- implementar e diagnosticar sessões PPPoE;
+- monitorar serviços e recursos;
+- automatizar verificações básicas;
+- reproduzir e solucionar incidentes de rede;
+- documentar procedimentos e evidências técnicas.
+
+A metodologia utilizada durante os incidentes foi:
+
+**Observar → coletar evidências → formular hipótese → testar → identificar causa raiz → corrigir → validar → documentar.**
+
+---
+
+## Arquitetura do laboratório
+
+O ambiente foi construído no **Oracle VirtualBox** utilizando quatro máquinas virtuais principais:
+
+| Equipamento | Sistema | Função |
+|---|---|---|
+| `LAB-UBU-SRV01` | Ubuntu Server 26.04 LTS | Servidor de infraestrutura |
+| `lab-rtr01` | MikroTik RouterOS | Roteador do provedor / PPPoE Server |
+| `lab-cpe01` | OpenWRT | CPE / roteador do assinante |
+| `lab-cli01` | Ubuntu Server 26.04 LTS | Cliente utilizado nos testes |
+
+### Topologia principal
+
+#### Topologia lógica
+
+![Topologia lógica do LAB-NOC](diagrams/topologia-logica.png)
+
+#### Topologia física
+
+![Topologia física do LAB-NOC](diagrams/topologia-fisica.png)
+
+Existe também uma rede de gerenciamento separada, permitindo administrar os equipamentos mesmo quando o caminho normal do assinante está indisponível.
+
+---
+
+## Cenário ISP / PPPoE
+
+Na etapa final do projeto foi implementado um cenário simplificado de provedor:
+
+```text
+Cliente
+192.168.1.x
+     |
+     | DHCP
+     v
+OpenWRT / CPE
+LAN: 192.168.1.1
+     |
+     | PPPoE
+     v
+RouterOS / ISP
+Peer: 172.16.200.1
+     |
+     | NAT
+     v
+Internet
+```
+
+A baseline final utiliza:
+
+- PPPoE Server no RouterOS;
+- autenticação de assinante;
+- pool IPv4 para as sessões PPPoE;
+- MTU PPPoE de 1492 bytes;
+- NAT para saída à Internet;
+- DHCP na LAN do CPE;
+- DNS para os clientes;
+- rede de gerenciamento independente.
+
+Credenciais utilizadas no laboratório não são publicadas neste repositório.
+
+---
+
+## Serviços de infraestrutura
+
+No servidor Linux foram implementados e validados:
+
+- SSH;
+- BIND9 / DNS;
+- Kea DHCP;
+- Apache;
+- Nginx;
+- Samba;
+- NFS;
+- rsyslog;
+- Fail2Ban.
+
+Também foram praticados:
+
+- systemd;
+- análise de logs;
+- sockets e portas;
+- permissões;
+- firewall;
+- hardening básico;
+- scripts Bash;
+- Git;
+- monitoramento de recursos e serviços.
+
+---
+
+## Troubleshooting e incidentes
+
+Durante o projeto foram reproduzidos incidentes controlados semelhantes aos encontrados em operações de Suporte e NOC.
+
+| Incidente | Causa identificada |
+|---|---|
+| #01 | Credencial PPPoE incorreta |
+| #02 | Serviço PPPoE indisponível |
+| #03 | PPPoE ativo com tráfego bloqueado |
+| #04 | Interface de acesso do provedor desabilitada |
+| #05 | DHCP da LAN desabilitado |
+| #06 | DNS incorreto no CPE |
+| #07 | Latência e perda de pacotes |
+| Final | Regra de firewall bloqueando LAN → WAN |
+
+---
+
+## Exemplo de diagnóstico
+
+No incidente final, o sintoma inicial era:
+
+**Cliente sem Internet.**
+
+A investigação mostrou:
+
+```text
+Cliente possui IPv4          OK
+Gateway configurado          OK
+Cliente alcança CPE          OK
+Cliente alcança Internet     FALHA
+
+PPPoE do CPE                 OK
+Rota default do CPE          OK
+CPE alcança Internet         OK
+```
+
+As evidências delimitaram o problema para o encaminhamento entre LAN e WAN.
+
+A análise do firewall identificou uma regra `DROP` entre `br-lan` e `pppoe-wan`.
+
+Os contadores da regra aumentavam durante os testes, confirmando que o tráfego do assinante estava sendo descartado.
+
+Após remover somente a regra responsável, foram validados novamente:
+
+- conectividade IP;
+- DNS;
+- HTTPS;
+- acesso à Internet.
+
+---
+
+## Roteiro de diagnóstico N1
+
+Para incidentes de cliente sem Internet, foi adotada a sequência:
+
+```text
+CLIENTE
+   ↓
+LAN
+   ↓
+CPE
+   ↓
+PPPoE
+   ↓
+PROVEDOR
+   ↓
+INTERNET
+   ↓
+DNS
+```
+
+A pergunta central durante o troubleshooting é:
+
+> **Até onde a comunicação funciona e em qual ponto ela começa a falhar?**
+
+Essa abordagem direciona a investigação com base em evidências e evita alterações aleatórias no ambiente.
+
+---
+
+## Tecnologias e ferramentas
+
+- Linux / Ubuntu Server
+- MikroTik RouterOS
+- OpenWRT
+- Oracle VirtualBox
+- TCP/IP e IPv4
+- DHCP / Kea
+- DNS / BIND9
+- PPPoE
+- NAT
+- nftables / iptables
+- SSH
+- Apache / Nginx
+- Samba / NFS
+- rsyslog
+- Fail2Ban
+- systemd
+- Bash
+- Git
+- ping
+- tracepath
+- dig
+- resolvectl
+- ss
+- curl
+- tc / netem
+
+---
+
+## Competências demonstradas
+
+O projeto permitiu praticar:
+
+- administração básica de Linux;
+- diagnóstico de conectividade TCP/IP;
+- configuração e troubleshooting de DHCP e DNS;
+- configuração de NAT e firewall;
+- análise de rotas e gateways;
+- configuração e diagnóstico de PPPoE;
+- troubleshooting de perda e latência;
+- interpretação de logs;
+- validação de serviços e portas;
+- documentação técnica;
+- automação básica com Bash;
+- controle de versão com Git.
+
+---
+
+## Documentação
+
+A documentação selecionada para o portfólio está organizada em:
+
+```text
+docs/
+├── arquitetura/
+│   ├── baseline-fase9.pdf
+│   └── topologias-fase9.pdf
+│
+├── incidentes/
+│   └── roteiro-n1-cliente-sem-internet.pdf
+│
+└── guias/
+    └── guia-consolidado-fase9.pdf
+```
+
+### Documentos principais
+
+- [Baseline da Fase 9](docs/arquitetura/baseline-fase9.pdf)
+- [Topologias física e lógica](docs/arquitetura/topologias-fase9.pdf)
+- [Roteiro N1 — Cliente sem Internet](docs/incidentes/roteiro-n1-cliente-sem-internet.pdf)
+- [Guia Consolidado da Fase 9](docs/guias/guia-consolidado-fase9.pdf)
+
+---
+
+## Projeto relacionado
+
+O script de monitoramento desenvolvido durante o LAB-NOC possui repositório próprio:
+
+[LAB-NOC Health Check](https://github.com/Helderg3/lab-noc-health-check)
+
+---
+
+## Status do projeto
+
+**Projeto técnico concluído e auditado.**
+
+O estado final foi validado com:
+
+- PPPoE operacional;
+- DHCP operacional;
+- DNS operacional;
+- acesso à Internet;
+- serviços Linux ativos;
+- firewall sem regras residuais dos incidentes;
+- ausência de simulação residual de perda ou latência;
+- snapshots finais das quatro máquinas virtuais.
+
+---
+
+## Sobre o projeto
+
+O LAB-NOC foi desenvolvido como parte da minha preparação prática para oportunidades de entrada em **Suporte Técnico, Infraestrutura de Redes e NOC**.
+
+O objetivo não foi reproduzir toda a complexidade de uma rede corporativa ou de um provedor real, mas construir um ambiente controlado onde fosse possível **configurar serviços, provocar falhas, diagnosticar problemas e documentar as soluções**.
+
+

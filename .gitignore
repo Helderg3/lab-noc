@@ -1,0 +1,44 @@
+﻿# VirtualBox
+*.vdi
+*.vmdk
+*.vbox
+*.vbox-prev
+*.sav
+*.nvram
+Snapshots/
+Logs/
+
+# Imagens ISO
+*.iso
+
+# Backups e recuperacao
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+RECOVERY*/
+recovery*/
+
+# Credenciais e chaves
+*.ppk
+*.pem
+*.key
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+authorized_keys
+
+# Segredos
+.env
+.env.*
+secrets/
+credentials/
+
+# Temporarios
+*.tmp
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db
