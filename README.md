@@ -258,9 +258,16 @@ docs/
 ├── incidentes/
 │   └── roteiro-n1-cliente-sem-internet.pdf
 │
+├── runbooks/
+│   └── RB-01-cliente-sem-internet-pppoe.md
+│
 └── guias/
     └── guia-consolidado-fase9.pdf
 ```
+
+### Runbooks
+
+- [RB-01 — Cliente sem Internet (acesso PPPoE)](docs/runbooks/RB-01-cliente-sem-internet-pppoe.md): procedimento N1 passo a passo, com fluxo de diagnóstico, causas conhecidas, correção, validação e critérios de escalonamento.
 
 ### Documentos principais
 
