@@ -269,6 +269,7 @@ Cada causa abaixo foi reproduzida e corrigida no laboratório. Corrija **somente
   Uma `qdisc netem` com contadores de `dropped` comprova a degradação no laboratório. O estado normal é `noqueue`.
 - **Correção:** remover a qdisc `netem` da `pppoe-wan`.
 - **Confirmação:** medições do Passo 7 voltam à baseline (0% de perda, ~17–22 ms até a Internet).
+- **Procedimento completo:** [RB-02 — Latência alta e perda de pacotes](RB-02-latencia-perda-de-pacotes.md).
 
 ---
 

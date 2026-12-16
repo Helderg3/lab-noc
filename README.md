@@ -259,7 +259,8 @@ docs/
 │   └── roteiro-n1-cliente-sem-internet.pdf
 │
 ├── runbooks/
-│   └── RB-01-cliente-sem-internet-pppoe.md
+│   ├── RB-01-cliente-sem-internet-pppoe.md
+│   └── RB-02-latencia-perda-de-pacotes.md
 │
 └── guias/
     └── guia-consolidado-fase9.pdf
@@ -268,6 +269,7 @@ docs/
 ### Runbooks
 
 - [RB-01 — Cliente sem Internet (acesso PPPoE)](docs/runbooks/RB-01-cliente-sem-internet-pppoe.md): procedimento N1 passo a passo, com fluxo de diagnóstico, causas conhecidas, correção, validação e critérios de escalonamento.
+- [RB-02 — Latência alta e perda de pacotes](docs/runbooks/RB-02-latencia-perda-de-pacotes.md): medição por trecho, leitura de perda/latência/jitter, localização da degradação e correção do cenário simulado com `netem`.
 
 ### Documentos principais
 
