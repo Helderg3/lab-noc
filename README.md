@@ -6,6 +6,22 @@ Projeto prático desenvolvido para aplicar conhecimentos de **Linux, Redes de Co
 
 ---
 
+## Destaques
+
+- **4 runbooks operacionais N1** em Markdown, baseados em incidentes reproduzidos ou ocorridos no laboratório. Cada runbook registra o que foi validado e indica o que não foi;
+- **8 incidentes de rede reproduzidos e resolvidos** em um cenário de provedor com PPPoE;
+- **2 problemas reais do ambiente** diagnosticados com evidências e documentados com causa raiz: perda de acesso de gerência e degradação de rede causada pela CPU do hospedeiro;
+- **script de monitoramento em Bash** com código de saída operacional ([LAB-NOC Health Check](https://github.com/Helderg3/lab-noc-health-check)).
+
+| Runbook | Cenário | Base |
+|---|---|---|
+| [RB-01](docs/runbooks/RB-01-cliente-sem-internet-pppoe.md) | Cliente sem Internet (PPPoE) | Incidentes #01 a #06 e incidente final às cegas + comandos revalidados em 17/12/2026 |
+| [RB-02](docs/runbooks/RB-02-latencia-perda-de-pacotes.md) | Latência alta e perda de pacotes | Incidente #07 reproduzido com `netem` + incidente real de CPU no hospedeiro |
+| [RB-03](docs/runbooks/RB-03-sem-acesso-de-gerencia.md) | Sem acesso de gerência ao equipamento | Incidente real (gerência dependente de DHCP) + teste do SSH com ativação por socket |
+| [RB-04](docs/runbooks/RB-04-servico-indisponivel-servidor-linux.md) | Serviço indisponível no servidor Linux | Duas falhas simuladas no Nginx (serviço parado e erro de configuração) |
+
+---
+
 ## Objetivo
 
 Construir e operar um ambiente virtual que permita:
@@ -239,7 +255,9 @@ O projeto permitiu praticar:
 - troubleshooting de perda e latência;
 - interpretação de logs;
 - validação de serviços e portas;
-- documentação técnica;
+- documentação técnica e escrita de runbooks operacionais;
+- análise de causa raiz baseada em evidências;
+- diagnóstico de serviços Linux com `systemctl`, `journalctl` e testes de configuração;
 - automação básica com Bash;
 - controle de versão com Git.
 
@@ -294,9 +312,9 @@ O script de monitoramento desenvolvido durante o LAB-NOC possui repositório pr�
 
 ## Status do projeto
 
-**Projeto técnico concluído e auditado.**
+**Fase 9 concluída e auditada. Runbooks operacionais escritos e validados em dezembro de 2026.**
 
-O estado final foi validado com:
+O estado final da Fase 9 foi validado com:
 
 - PPPoE operacional;
 - DHCP operacional;
@@ -306,6 +324,13 @@ O estado final foi validado com:
 - firewall sem regras residuais dos incidentes;
 - ausência de simulação residual de perda ou latência;
 - snapshots finais das quatro máquinas virtuais.
+
+Na etapa de runbooks (dezembro de 2026), os procedimentos do RB-02, do RB-03 e do RB-04 foram executados no laboratório, e os comandos de verificação do RB-01 foram revalidados com o ambiente saudável. Os resultados estão registrados em cada documento. Nessa etapa, dois problemas reais do ambiente foram diagnosticados e corrigidos:
+
+| Problema real | Causa raiz | Correção | Documentado em |
+|---|---|---|---|
+| PuTTY sem acesso ao cliente (`Connection timed out`) | Interface de gerência dependente de DHCP, sem endereço | IP fixo no netplan, validado com reboot | [RB-03](docs/runbooks/RB-03-sem-acesso-de-gerencia.md) |
+| Latência de ~90 ms e 10% de perda entre VMs | CPU do hospedeiro com frequência reduzida pelo gerenciamento de energia | Remoção da limitação de frequência, confirmada com as 4 VMs ligadas | [RB-02](docs/runbooks/RB-02-latencia-perda-de-pacotes.md) |
 
 ---
 
