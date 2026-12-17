@@ -260,7 +260,8 @@ docs/
 │
 ├── runbooks/
 │   ├── RB-01-cliente-sem-internet-pppoe.md
-│   └── RB-02-latencia-perda-de-pacotes.md
+│   ├── RB-02-latencia-perda-de-pacotes.md
+│   └── RB-03-sem-acesso-de-gerencia.md
 │
 └── guias/
     └── guia-consolidado-fase9.pdf
@@ -270,6 +271,7 @@ docs/
 
 - [RB-01 — Cliente sem Internet (acesso PPPoE)](docs/runbooks/RB-01-cliente-sem-internet-pppoe.md): procedimento N1 passo a passo, com fluxo de diagnóstico, causas conhecidas, correção, validação e critérios de escalonamento.
 - [RB-02 — Latência alta e perda de pacotes](docs/runbooks/RB-02-latencia-perda-de-pacotes.md): medição por trecho, leitura de perda/latência/jitter, localização da degradação e correção do cenário simulado com `netem`.
+- [RB-03 — Sem acesso de gerência ao equipamento](docs/runbooks/RB-03-sem-acesso-de-gerencia.md): diagnóstico por camada (erro, endereçamento, rota, camada 2, serviço), baseado em um incidente real do laboratório: interface de gerência dependente de DHCP.
 
 ### Documentos principais
 
